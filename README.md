@@ -1,6 +1,6 @@
 # TandemTabs website
 
-The landing page for [TandemTabs](https://github.com/OMAR-AHMED-SAAD/TandemTabs), a free, open-source
+The landing page for [TandemTabs](https://github.com/tandemtabs/TandemTabs), a free, open-source
 macOS menu-bar app that tabs together windows from any Mac app.
 
 It's one static page with no build step, no dependencies and no analytics.
@@ -49,7 +49,7 @@ The workflow in `.github/workflows/pages.yml` publishes the repo root whenever `
   need a paid plan (Pro, Team or Enterprise).
 - Turn it on once in **Settings → Pages → Build and deployment → Source: GitHub Actions**,
   then push to `main` or run the workflow manually from the Actions tab.
-- The site will be served at `https://omar-ahmed-saad.github.io/TandemTabs-site/`. If you use
+- The site will be served at `https://tandemtabs.github.io/TandemTabs-site/`. If you use
   a different URL or a custom domain, update the `canonical`, `og:url` and `og:image` URLs in
   `index.html`. For a custom domain, add a `CNAME` file containing the domain.
 
