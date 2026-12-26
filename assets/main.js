@@ -18,7 +18,7 @@
       .catch(function () {});
   }
 
-  // Demo video: poster fallback while assets/demo.mp4 doesn't exist.
+  // Demo video: poster fallback if assets/demo.mp4 can't be loaded.
   var player = document.querySelector("[data-player]");
   var video = player && player.querySelector("video");
   if (video) {
@@ -29,7 +29,12 @@
     var src = video.querySelector("source");
     if (src) src.addEventListener("error", fallback);
     video.addEventListener("error", fallback);
-    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) fallback();
+    // NETWORK_NO_SOURCE is also reported briefly while the browser picks a <source>, so only
+    // trust it once the page has loaded (an error that fired before this script ran is caught here).
+    if (video.error) fallback();
+    else window.addEventListener("load", function () {
+      if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE && video.readyState === 0) fallback();
+    });
   }
 
   // Playground: behaves like a real group.
