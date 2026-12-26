@@ -1,56 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
-  <title id="t">TandemTabs illustration</title>
-  <desc id="d">One tab bar with four tabs sits above a stack of overlapping windows from different apps: a browser, a terminal, a code editor and a file browser.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A TandemTabs tab bar above windows from different apps">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1b2440"/>
-      <stop offset="1" stop-color="#2b3a6e"/>
-    </linearGradient>
-    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#050814" flood-opacity=".45"/>
-    </filter>
+    <radialGradient id="glow" cx="80%" cy="0%" r="70%"><stop offset="0" stop-color="#FF6B00" stop-opacity=".35"/><stop offset="1" stop-color="#FF6B00" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="1600" height="900" fill="url(#bg)"/>
-  <circle cx="1350" cy="140" r="260" fill="#4c6ef5" opacity=".18"/>
-  <circle cx="220" cy="820" r="300" fill="#15aabf" opacity=".12"/>
-
-  <!-- stacked windows behind -->
-  <g filter="url(#sh)">
-    <rect x="470" y="250" width="820" height="520" rx="18" fill="#e9ecef" opacity=".35"/>
-    <rect x="430" y="230" width="820" height="520" rx="18" fill="#dee2e6" opacity=".55"/>
-    <rect x="390" y="210" width="820" height="520" rx="18" fill="#adb5bd" opacity=".7"/>
+  <rect width="1600" height="900" fill="#121214"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g transform="translate(260 170)">
+    <rect x="40" y="96" width="1080" height="560" rx="18" fill="#26262b"/>
+    <rect x="20" y="88" width="1080" height="560" rx="18" fill="#2e2e34"/>
+    <rect x="0" y="0" width="1080" height="64" rx="14" fill="#1c1c20" stroke="#3a3a41"/>
+    <rect x="10" y="9" width="250" height="46" rx="10" fill="#34343b"/>
+    <rect x="30" y="23" width="18" height="18" rx="5" fill="#FF6B00"/>
+    <rect x="62" y="27" width="150" height="10" rx="5" fill="#f2f2f3"/>
+    <rect x="22" y="50" width="226" height="4" rx="2" fill="#FF6B00"/>
+    <rect x="290" y="23" width="18" height="18" rx="5" fill="#7c7c86"/>
+    <rect x="322" y="27" width="130" height="10" rx="5" fill="#8a8a94"/>
+    <rect x="530" y="23" width="18" height="18" rx="5" fill="#7c7c86"/>
+    <rect x="562" y="27" width="140" height="10" rx="5" fill="#8a8a94"/>
+    <rect x="780" y="23" width="18" height="18" rx="5" fill="#7c7c86"/>
+    <rect x="812" y="27" width="110" height="10" rx="5" fill="#8a8a94"/>
+    <rect x="0" y="76" width="1080" height="560" rx="18" fill="#f6f5f3"/>
+    <rect x="60" y="150" width="420" height="26" rx="13" fill="#d9d6d1"/>
+    <rect x="60" y="206" width="760" height="16" rx="8" fill="#e6e3de"/>
+    <rect x="60" y="242" width="680" height="16" rx="8" fill="#e6e3de"/>
+    <rect x="60" y="300" width="460" height="250" rx="14" fill="#ffe3cc"/>
+    <rect x="550" y="300" width="470" height="110" rx="14" fill="#ececea"/>
+    <rect x="550" y="440" width="470" height="110" rx="14" fill="#ececea"/>
   </g>
-
-  <!-- front window -->
-  <g filter="url(#sh)">
-    <rect x="350" y="190" width="820" height="540" rx="18" fill="#f8f9fa"/>
-    <rect x="350" y="190" width="820" height="52" rx="18" fill="#e9ecef"/>
-    <rect x="350" y="222" width="820" height="20" fill="#e9ecef"/>
-    <circle cx="384" cy="216" r="8" fill="#ff6b6b"/>
-    <circle cx="410" cy="216" r="8" fill="#fcc419"/>
-    <circle cx="436" cy="216" r="8" fill="#51cf66"/>
-    <rect x="480" y="204" width="560" height="24" rx="12" fill="#ffffff"/>
-    <rect x="400" y="290" width="420" height="26" rx="8" fill="#343a40" opacity=".8"/>
-    <rect x="400" y="340" width="700" height="14" rx="7" fill="#868e96" opacity=".5"/>
-    <rect x="400" y="370" width="640" height="14" rx="7" fill="#868e96" opacity=".5"/>
-    <rect x="400" y="400" width="680" height="14" rx="7" fill="#868e96" opacity=".5"/>
-    <rect x="400" y="450" width="320" height="220" rx="12" fill="#4c6ef5" opacity=".18"/>
-    <rect x="750" y="450" width="350" height="100" rx="12" fill="#15aabf" opacity=".18"/>
-    <rect x="750" y="570" width="350" height="100" rx="12" fill="#fab005" opacity=".2"/>
-  </g>
-
-  <!-- tab bar -->
-  <g filter="url(#sh)">
-    <rect x="350" y="118" width="820" height="56" rx="14" fill="#212529"/>
-    <rect x="360" y="126" width="196" height="40" rx="10" fill="#4c6ef5"/>
-    <circle cx="384" cy="146" r="9" fill="#ffffff"/>
-    <rect x="402" y="140" width="120" height="12" rx="6" fill="#ffffff"/>
-    <circle cx="588" cy="146" r="9" fill="#adb5bd"/>
-    <rect x="606" y="140" width="110" height="12" rx="6" fill="#adb5bd"/>
-    <circle cx="772" cy="146" r="9" fill="#adb5bd"/>
-    <rect x="790" y="140" width="120" height="12" rx="6" fill="#adb5bd"/>
-    <circle cx="964" cy="146" r="9" fill="#adb5bd"/>
-    <rect x="982" y="140" width="110" height="12" rx="6" fill="#adb5bd"/>
-  </g>
-
 </svg>

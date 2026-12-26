@@ -7,10 +7,12 @@ It's one static page with no build step, no dependencies and no analytics.
 
 ```
 index.html              the page
-assets/style.css        styles (light and dark mode via prefers-color-scheme)
-assets/main.js          shows "Demo video coming soon" when assets/demo.mp4 is missing
-assets/favicon.svg      favicon and logo
-assets/demo-poster.svg  video poster and fallback illustration
+assets/style.css        styles: brand orange #FF6B00 on ink #121214, dark by default, light via prefers-color-scheme
+assets/main.js          download links (direct DMG once a release exists), demo fallback, hero tab animation
+assets/app-icon.png     the app icon (256 px), header and touch icon
+assets/wordmark.png     the TandemTabs wordmark (footer)
+assets/favicon.svg      favicon, drawn after the app icon
+assets/demo-poster.svg  video poster and "coming soon" fallback
 assets/og-image.png     1200×630 social preview image
 .github/workflows/pages.yml  deploys the repo root to GitHub Pages on push to main
 ```
