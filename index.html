@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TandemTabs: tab together windows from any Mac app</title>
-  <meta name="description" content="TandemTabs is a free, open-source macOS menu-bar app that puts windows from different apps behind one tab bar. Side by side, picture in picture, keyboard shortcuts, and AI control through MCP.">
-  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="A free, open-source menu-bar app for macOS that puts windows from different apps behind one tab bar.">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#121214">
   <link rel="canonical" href="https://tandemtabs.github.io/TandemTabs-site/">
 
@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://tandemtabs.github.io/TandemTabs-site/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The TandemTabs app icon and name in orange above a tab bar holding windows from different Mac apps.">
+  <meta property="og:image:alt" content="The TandemTabs app icon and name in orange next to a tab bar above a window.">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -28,327 +28,262 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <div class="container header-row">
-      <a class="brand" href="#top" aria-label="TandemTabs home">
-        <img src="assets/app-icon.png" alt="" width="30" height="30">
-        <span class="brand-name">TandemTabs</span>
-      </a>
-      <nav class="nav" aria-label="Primary">
+    <div class="wrap header-row">
+      <a class="brand" href="#top"><img src="assets/app-icon.png" alt="" width="28" height="28"><span>TandemTabs</span></a>
+      <nav aria-label="Primary">
         <a href="#features">Features</a>
-        <a href="#ai">AI control</a>
-        <a href="#shortcuts">Shortcuts</a>
+        <a href="#automation">Automation</a>
         <a href="#faq">FAQ</a>
-        <a class="btn btn-primary btn-sm" data-download href="https://github.com/tandemtabs/TandemTabs/releases">Download</a>
+        <a href="https://github.com/tandemtabs/TandemTabs">GitHub</a>
+        <a class="btn btn-small" data-download href="https://github.com/tandemtabs/TandemTabs/releases">Download</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free &amp; open source for macOS</p>
-          <h1 id="hero-title">One tab bar.<br><span class="accent">Every app.</span></h1>
-          <p class="lede">TandemTabs puts your browser, terminal, editor and anything else behind one tab bar.
-            The windows move, resize and switch together, and stay the real app windows they always were.</p>
-          <div class="cta">
-            <a class="btn btn-primary" data-download href="https://github.com/tandemtabs/TandemTabs/releases">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <h1>Tabs for your windows,<br><em>whichever app</em> they're from.</h1>
+        <div class="hero-row">
+          <p class="lede">macOS only tabs windows of the same app. TandemTabs puts your browser, terminal and
+            editor behind one tab bar, and they move, resize and switch as one.</p>
+          <div class="hero-actions">
+            <a class="btn" data-download href="https://github.com/tandemtabs/TandemTabs/releases">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
               Download for macOS
             </a>
-            <a class="btn btn-ghost" href="https://github.com/tandemtabs/TandemTabs">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-              View on GitHub
-            </a>
+            <p class="small">Free &amp; MIT licensed · macOS 14+ · <a href="https://github.com/tandemtabs/TandemTabs">source</a></p>
           </div>
-          <p class="meta">macOS 14 or later · Apple silicon &amp; Intel · MIT license</p>
         </div>
+      </div>
 
-        <!-- Mock of the TandemTabs bar. Decorative; tabs cycle unless reduced motion is on. -->
-        <div class="mock" aria-hidden="true" data-mock>
-          <div class="mock-stack"></div>
-          <div class="tabbar">
-            <div class="tab is-active"><span class="glyph g-browser"></span><span class="label">Browser</span></div>
-            <div class="tab"><span class="glyph g-terminal"></span><span class="label">Terminal</span></div>
-            <div class="tab"><span class="glyph g-editor"></span><span class="label">Editor</span></div>
-            <div class="tab"><span class="glyph g-notes"></span><span class="label">Notes</span></div>
-            <span class="tab-plus">+</span>
+      <!-- Playground: a working copy of the bar. Click tabs or use the real shortcuts. -->
+      <div class="wrap-wide">
+        <div class="play" data-play>
+          <div class="desk">
+            <div class="bar" role="tablist" aria-label="Demo group">
+              <button class="tab is-active" role="tab" aria-selected="true" data-i="0"><span class="ico ico-web"></span><span class="t">Docs: Getting started</span></button>
+              <button class="tab" role="tab" aria-selected="false" data-i="1"><span class="ico ico-term"></span><span class="t">~/app: swift test</span><span class="badge" data-pip-badge hidden>PiP</span></button>
+              <button class="tab" role="tab" aria-selected="false" data-i="2"><span class="ico ico-code"></span><span class="t">TabBar.swift</span></button>
+              <button class="tab" role="tab" aria-selected="false" data-i="3"><span class="ico ico-note"></span><span class="t">Release notes</span></button>
+              <span class="plus" aria-hidden="true">+</span>
+            </div>
+            <div class="stage" data-stage>
+              <article class="win win-web" data-w="0">
+                <div class="addr">tandemtabs.github.io/docs</div>
+                <h4>Getting started</h4>
+                <p>Press <b>⌃⌥T</b> on any window to start a group. Then focus another window and press <b>⌃⌥A</b> to add it.</p>
+                <p>Every window in a group shares one frame. Move one and the rest follow.</p>
+                <div class="callout">Tip: drag a tab out of the bar to take it out of the group.</div>
+              </article>
+              <article class="win win-term" data-w="1">
+                <pre data-log>$ swift test --package-path Packages/TandemKit
+Building for debugging...</pre>
+              </article>
+              <article class="win win-code" data-w="2">
+<pre><span class="k">struct</span> <span class="ty">TabBar</span>: <span class="ty">View</span> {
+    <span class="k">let</span> tabs: [<span class="ty">GroupTab</span>]
+    <span class="k">@Binding var</span> active: <span class="ty">GroupTab</span>.<span class="ty">ID</span>
+
+    <span class="k">var</span> body: <span class="k">some</span> <span class="ty">View</span> {
+        <span class="ty">HStack</span>(spacing: <span class="n">4</span>) {
+            <span class="ty">ForEach</span>(tabs) { tab <span class="k">in</span>
+                <span class="ty">TabButton</span>(tab, selected: tab.id == active)
+            }
+        }
+    }
+}</pre>
+              </article>
+              <article class="win win-note" data-w="3">
+                <h4>Release notes</h4>
+                <ul>
+                  <li class="done">Picture in picture for whole windows</li>
+                  <li class="done">Side by side</li>
+                  <li class="done">MCP server for AI assistants</li>
+                  <li>Record the demo video</li>
+                </ul>
+              </article>
+            </div>
+            <div class="pip" data-pip hidden aria-hidden="true">
+              <button class="pip-x" data-pip-close aria-label="Close picture in picture">×</button>
+              <pre data-pip-log></pre>
+            </div>
           </div>
-          <div class="mock-window">
-            <div class="pane is-active">
-              <div class="pane-browser">
-                <div class="url"></div>
-                <div class="line w60 strong"></div><div class="line w90"></div><div class="line w80"></div>
-                <div class="tiles"><span></span><span></span><span></span></div>
-              </div>
-            </div>
-            <div class="pane">
-              <pre class="pane-term"><span class="p">~/project</span> $ swift test
-<span class="ok">✔</span> 365 tests passed
-<span class="p">~/project</span> $ <span class="cursor"></span></pre>
-            </div>
-            <div class="pane">
-              <div class="pane-editor">
-                <div class="gutter"></div>
-                <div class="code">
-                  <div class="line w40 kw"></div><div class="line w70 in"></div><div class="line w55 in str"></div>
-                  <div class="line w65 in"></div><div class="line w30"></div><div class="line w50 kw"></div><div class="line w75 in"></div>
-                </div>
-              </div>
-            </div>
-            <div class="pane">
-              <div class="pane-notes">
-                <div class="line w50 strong"></div>
-                <div class="check"><span></span><div class="line w70"></div></div>
-                <div class="check done"><span></span><div class="line w60"></div></div>
-                <div class="check"><span></span><div class="line w80"></div></div>
-              </div>
+          <div class="play-controls">
+            <p class="hint" data-hint>Try it. Click a tab, or press <kbd>⌃⌥←</kbd> <kbd>⌃⌥→</kbd>.</p>
+            <div class="toggles">
+              <button class="chip" data-act="split"><kbd>⌃⌥S</kbd> Side by side</button>
+              <button class="chip" data-act="pip"><kbd>⌃⌥P</kbd> Picture in picture</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- DEMO -->
-    <section class="video-section" aria-labelledby="demo-title">
-      <div class="container">
-        <h2 id="demo-title" class="visually-hidden">Demo</h2>
-        <!-- Drop a file at assets/demo.mp4 and it plays here. Until then a "coming soon" poster shows. -->
+    <section class="video" aria-label="Demo video">
+      <div class="wrap-wide">
+        <!-- Drop a file at assets/demo.mp4 and it plays here. Until then the poster shows. -->
         <div class="player" data-player>
           <video controls playsinline preload="metadata" poster="assets/demo-poster.svg" aria-label="TandemTabs demo video">
             <source src="assets/demo.mp4" type="video/mp4">
-            Your browser can't play this video.
           </video>
-          <div class="player-fallback" role="img" aria-label="Demo video coming soon." hidden>
-            <span class="coming-soon">Demo video coming soon</span>
+          <div class="player-fallback" hidden><span>Demo video coming soon</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="wrap">
+        <h2 class="section-title">What it does <span class="pills" aria-hidden="true"><i></i><i></i></span></h2>
+
+        <article class="feat">
+          <div class="caps" aria-hidden="true"><span class="cap">⌃</span><span class="cap">⌥</span><span class="cap cap-hot">T</span></div>
+          <div>
+            <h3>Group windows from any app</h3>
+            <p>Start a group from the front window, then add more with <kbd>⌃⌥A</kbd>. Every window in a group
+              shares one frame, so moving or resizing one moves them all. Drag tabs to reorder them, or drag one
+              out of the bar to take it out of the group.</p>
+          </div>
+        </article>
+
+        <article class="feat">
+          <div class="caps" aria-hidden="true"><span class="cap">⌃</span><span class="cap">⌥</span><span class="cap cap-hot">S</span></div>
+          <div>
+            <h3>Side by side</h3>
+            <p>The current tab next to the one you used before it, split inside the group. Resize either pane to
+              move the divider. Pick a third tab and it goes back to one window.</p>
+          </div>
+        </article>
+
+        <article class="feat">
+          <div class="caps" aria-hidden="true"><span class="cap">⌃</span><span class="cap">⌥</span><span class="cap cap-hot">P</span></div>
+          <div>
+            <h3>Picture in picture, for whole windows</h3>
+            <p>Not just video. Keep a live view of any window, a test run or a dashboard, in a small panel
+              inside its group while you work in another tab. Click it to go there; drag an edge to resize.
+              It uses Screen Recording to draw the panel. Nothing is recorded or saved.</p>
+          </div>
+        </article>
+
+        <article class="feat">
+          <div class="caps" aria-hidden="true"><span class="cap">⌃</span><span class="cap">⌥</span><span class="cap cap-hot">F</span></div>
+          <div>
+            <h3>Full screen that keeps the tab bar</h3>
+            <p>macOS can't put windows from different apps in one full-screen Space. So the green button on a
+              grouped window fills the screen with the whole group instead, bar included.</p>
+          </div>
+        </article>
+
+        <div class="also">
+          <div>
+            <h3>A tidier Mission Control</h3>
+            <p>Apps whose windows are all background tabs get hidden, so Mission Control shows what you're working on.</p>
+          </div>
+          <div>
+            <h3>Back after a restart</h3>
+            <p>Groups are saved and restored. Quit an app or close a window and its tab goes away on its own.</p>
+          </div>
+          <div>
+            <h3>18 MB, zero idle CPU</h3>
+            <p>Native Swift and AppKit, living in the menu bar. Bar size, tab width and accent color are in Settings.</p>
           </div>
         </div>
+
+        <figure class="shot">
+          <img src="assets/tab-bar-dark.png" width="916" height="134" loading="lazy"
+               alt="The real TandemTabs tab bar three times: tabs from Chrome, Terminal, VS Code and Finder; the same tabs with status badges; and a long group that scrolls.">
+          <figcaption>The real thing: a five-window group, the same group with status badges (busy, not responding), and a long group that scrolls.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- FEATURES -->
-    <section id="features" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Features</p>
-          <h2 id="features-title">A workspace made of real windows</h2>
-          <p>Group the windows you use together, from any app. Every tab is the app's own window, fully interactive.</p>
-        </div>
-
-        <div class="spotlights">
-          <article class="spot">
-            <div class="spot-copy">
-              <h3>Side by side</h3>
-              <p>Show two tabs at once, split inside the group. Resize a pane to move the divider. Switching between the two moves nothing.</p>
-              <p class="keys"><kbd>⌃⌥S</kbd> current and previous tab, side by side</p>
-            </div>
-            <div class="spot-art art-split" aria-hidden="true">
-              <div class="mini-bar"><i class="on"></i><i class="on"></i><i></i><i></i></div>
-              <div class="split"><div class="pane-a"><b></b><b></b><b></b></div><div class="divider"></div><div class="pane-b"><b></b><b></b><b></b></div></div>
-            </div>
-          </article>
-
-          <article class="spot">
-            <div class="spot-copy">
-              <h3>Picture in picture, for any window</h3>
-              <p>Keep a live view of a whole app window, like a build log or a dashboard, in a small panel inside your group. Click it to jump there. Resize it from any edge.</p>
-              <p class="keys"><kbd>⌃⌥P</kbd> the front window in picture in picture</p>
-            </div>
-            <div class="spot-art art-pip" aria-hidden="true">
-              <div class="mini-bar"><i class="on"></i><i></i><i></i><i></i></div>
-              <div class="pip-main"><b></b><b></b><b></b><b></b></div>
-              <div class="pip-panel"><span class="live">LIVE</span><b></b><b></b></div>
-            </div>
-          </article>
-        </div>
-
-        <div class="grid">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 8V5a2 2 0 0 1 2-2h5v5"/><path d="M10 3h4v5"/></svg></div>
-            <h3>Tabs across apps</h3>
-            <p>A browser, a terminal and an editor share one bar. Drag tabs to reorder them, or drag one out to detach it.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></svg></div>
-            <h3>Fill Screen</h3>
-            <p>Make a group fill the display with <kbd>⌃⌥F</kbd>. The green full-screen button on a grouped window does the same, and the tab bar stays.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></div>
-            <h3>Tidy Mission Control</h3>
-            <p>Background tabs step aside, so Mission Control shows the window you're using instead of the whole pile.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg></div>
-            <h3>Groups that come back</h3>
-            <p>Groups are restored after you quit, log out or restart, and follow you across displays.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" class="fill"/></svg></div>
-            <h3>Make it yours</h3>
-            <p>Three bar sizes, three tab widths and an accent color: orange, blue, purple, pink, green, graphite, the system color or your own.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
-            <h3>Light and native</h3>
-            <p>Swift and AppKit. About 18 MB of memory and no CPU while idle. No Electron, no background services.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- AI -->
-    <section id="ai" class="band" aria-labelledby="ai-title">
-      <div class="container ai-grid">
+    <section id="automation" class="automation">
+      <div class="wrap split-2">
         <div>
-          <p class="kicker">AI control</p>
-          <h2 id="ai-title">Let your AI assistant arrange your windows</h2>
-          <p>Turn on <strong>Settings → Automation</strong> and TandemTabs includes an MCP server, so Claude and other
-            MCP clients can list windows, build groups, switch tabs, split them and move them to another display.
-            Prefer the shell? The same commands work in <code>tandemctl</code>.</p>
-          <ul class="ticks">
-            <li>Off by default</li>
-            <li>Local only: a socket that only your user account can open</li>
-            <li>Settings shows the setup command to copy</li>
-          </ul>
+          <h2 class="section-title">Scriptable. Even by an AI.</h2>
+          <p>Turn on Settings → Automation and TandemTabs listens on a local socket. <code>tandemctl</code> drives it from
+            the shell, and the built-in MCP server gives Claude, or any MCP client, the same commands. Ask it to
+            group your windows, split them or move them to the other display.</p>
+          <p class="small">Off by default. The socket only accepts your own user account. Nothing goes over the network.</p>
         </div>
-        <div class="terminal" role="img" aria-label="Terminal: adding the TandemTabs MCP server to Claude Code, then asking Claude to group and split two windows">
-          <div class="term-top"><i></i><i></i><i></i></div>
-          <pre><span class="p">$</span> claude mcp add tandemtabs -- \
+<pre class="term" aria-label="Example commands"><span class="c"># Claude Code (Settings shows this line for you)</span>
+<span class="p">$</span> claude mcp add tandemtabs -- \
     /Applications/TandemTabs.app/Contents/Helpers/tandemtabs-mcp
 
-<span class="p">$</span> claude <span class="str">"group my browser and terminal,
-    then put them side by side"</span>
-<span class="ok">●</span> windows_list
-<span class="ok">●</span> groups_create  <span class="dim">browser, terminal</span>
-<span class="ok">●</span> groups_split   <span class="dim">ratio 0.5</span>
-<span class="dim">Done: one group, side by side.</span></pre>
-        </div>
+<span class="c"># or straight from the shell</span>
+<span class="p">$</span> tandemctl windows.list
+<span class="p">$</span> tandemctl groups.create windows=4512:1,4630:2
+<span class="p">$</span> tandemctl groups.split tab=3f2a
+<span class="p">$</span> tandemctl groups.moveToDisplay group=9c1e display=2</pre>
       </div>
     </section>
 
-    <!-- SHORTCUTS -->
-    <section id="shortcuts" aria-labelledby="shortcuts-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Keyboard first</p>
-          <h2 id="shortcuts-title">Everything is a shortcut away</h2>
-        </div>
-        <dl class="shortcuts">
-          <div><dt><kbd>⌃⌥T</kbd></dt><dd>New group from the front window</dd></div>
-          <div><dt><kbd>⌃⌥A</kbd></dt><dd>Add the front window to a group</dd></div>
-          <div><dt><kbd>⌃⌥←</kbd> <kbd>⌃⌥→</kbd></dt><dd>Previous / next tab</dd></div>
-          <div><dt><kbd>⌃⌥1</kbd>–<kbd>9</kbd></dt><dd>Jump to a tab (9 is the last)</dd></div>
-          <div><dt><kbd>⌃⌥S</kbd></dt><dd>Side by side</dd></div>
-          <div><dt><kbd>⌃⌥P</kbd></dt><dd>Picture in picture</dd></div>
-          <div><dt><kbd>⌃⌥F</kbd></dt><dd>Fill Screen</dd></div>
-          <div><dt><kbd>⌃⌥B</kbd></dt><dd>Focus the tab bar: arrows, Return, Esc</dd></div>
+    <section id="install" class="install">
+      <div class="wrap">
+        <h2 class="section-title">Install it</h2>
+        <ol class="install-steps">
+          <li><span><b>Download</b> <a data-download href="https://github.com/tandemtabs/TandemTabs/releases">TandemTabs.dmg</a>, open it, drag TandemTabs to Applications.</span></li>
+          <li><span><b>Open it.</b> It lives in the menu bar, not the Dock.</span></li>
+          <li><span><b>Allow Accessibility</b> in System Settings → Privacy &amp; Security. That's the only permission it needs.</span></li>
+        </ol>
+        <p class="small">Not notarized yet? If macOS refuses to open it, click <em>Open Anyway</em> in System Settings →
+          Privacy &amp; Security. Or <a href="https://github.com/tandemtabs/TandemTabs#building">build it yourself</a>.</p>
+        <a class="btn" data-download href="https://github.com/tandemtabs/TandemTabs/releases">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download for macOS
+        </a>
+      </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+      <div class="wrap split-2">
+        <h2 class="section-title">Questions</h2>
+        <dl class="faq">
+          <dt>Is it free?</dt>
+          <dd>Yes, and open source under MIT. No account, no trial, no upsell.</dd>
+          <dt>How does it work without embedding windows?</dt>
+          <dd>macOS has no public way to put one app's window inside another. TandemTabs keeps the real windows at
+            the same position and size and raises the one you pick, through the Accessibility API. Every app keeps
+            working exactly as it normally does.</dd>
+          <dt>Does it collect anything?</dt>
+          <dd>No analytics and no network access. An optional diagnostics log for bug reports stays on your Mac and
+            never includes window titles.</dd>
+          <dt>Which apps work?</dt>
+          <dd>Anything with normal windows: browsers, terminals, editors, Finder, chat apps. A few apps limit how their
+            windows resize. If one misbehaves, <a href="https://github.com/tandemtabs/TandemTabs/issues">open an issue</a>.</dd>
+          <dt>How is it different from macOS tabs?</dt>
+          <dd>Built-in tabs only merge windows of the same app.</dd>
         </dl>
       </div>
     </section>
 
-    <!-- HOW -->
-    <section id="how" class="band" aria-labelledby="how-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">How it works</p>
-          <h2 id="how-title">Real windows, kept in step</h2>
-          <p>macOS has no public way to put one app's window inside another, so TandemTabs doesn't pretend to.
-            Each app keeps working exactly as it normally does.</p>
-        </div>
-        <ol class="steps">
-          <li><h3>Group</h3><p>Press <kbd>⌃⌥T</kbd> on any window, then add more. Each window becomes a tab.</p></li>
-          <li><h3>Align</h3><p>Every window in a group shares one frame. Move or resize one and the rest follow.</p></li>
-          <li><h3>Switch</h3><p>Picking a tab brings that window forward. The bar stays pinned to the group.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- INSTALL -->
-    <section id="install" aria-labelledby="install-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="kicker">Install</p>
-          <h2 id="install-title">Up and running in a minute</h2>
-        </div>
-        <ol class="steps">
-          <li><h3>Download</h3><p>Get <strong>TandemTabs.dmg</strong> from the <a data-download href="https://github.com/tandemtabs/TandemTabs/releases">latest release</a>.</p></li>
-          <li><h3>Move to Applications</h3><p>Open the DMG, drag TandemTabs to Applications and launch it. It lives in the menu bar.</p></li>
-          <li><h3>Allow Accessibility</h3><p>System Settings → Privacy &amp; Security → Accessibility. That's the only permission it needs.</p></li>
-        </ol>
-        <div class="cta center">
-          <a class="btn btn-primary" data-download href="https://github.com/tandemtabs/TandemTabs/releases">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-            Download for macOS
-          </a>
-        </div>
-        <p class="note"><strong>Build not notarized?</strong> If macOS says the app can't be opened, go to System Settings →
-          Privacy &amp; Security and click <em>Open Anyway</em>. You can also build it from
-          <a href="https://github.com/tandemtabs/TandemTabs#building">the source</a>.</p>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="band" aria-labelledby="faq-title">
-      <div class="container narrow">
-        <div class="section-head">
-          <p class="kicker">FAQ</p>
-          <h2 id="faq-title">Questions</h2>
-        </div>
-        <div class="faq">
-          <details>
-            <summary>Is TandemTabs really free?</summary>
-            <div><p>Yes. Free and open source under the MIT license. The code is on
-              <a href="https://github.com/tandemtabs/TandemTabs">GitHub</a>.</p></div>
-          </details>
-          <details>
-            <summary>What permissions does it need?</summary>
-            <div><p><strong>Accessibility</strong>, to move, resize and raise other apps' windows. That's all it uses it for.</p>
-              <p><strong>Screen Recording</strong>, only if you use picture in picture: the panel shows one window live.
-              Frames go straight to the screen. Nothing is recorded, saved or sent anywhere.</p></div>
-          </details>
-          <details>
-            <summary>Does it collect any data?</summary>
-            <div><p>No. No analytics, no accounts, no network access. An optional diagnostics log stays on your Mac
-              and never contains window titles.</p></div>
-          </details>
-          <details>
-            <summary>Which apps does it work with?</summary>
-            <div><p>Most apps with standard windows: browsers, terminals, editors, Finder, chat apps and more.
-              Some apps limit how their windows can be resized. If one misbehaves, please
-              <a href="https://github.com/tandemtabs/TandemTabs/issues">open an issue</a>.</p></div>
-          </details>
-          <details>
-            <summary>What about full screen?</summary>
-            <div><p>macOS can't put windows from different apps in one full-screen Space. Instead, the green
-              button or <kbd>⌃⌥F</kbd> fills the screen with the group and keeps the tab bar.</p></div>
-          </details>
-          <details>
-            <summary>How is this different from macOS's built-in tabs?</summary>
-            <div><p>Built-in tabs only merge windows of the same app. TandemTabs groups windows from different apps.</p></div>
-          </details>
-          <details>
-            <summary>What do I need?</summary>
-            <div><p>macOS 14 Sonoma or later, on Apple silicon or Intel.</p></div>
-          </details>
-        </div>
+    <section id="changes" class="changes">
+      <div class="wrap">
+        <h2 class="section-title">Recently</h2>
+        <ul class="log">
+          <li><time datetime="2026-12-26">2026-12-26</time><span>Picture in picture for whole windows. Side by side. <code>tandemctl</code> and an MCP server.</span></li>
+          <li><time datetime="2026-12-26">2026-12-26</time><span>Background apps are hidden instead of minimized, which also tidies Mission Control.</span></li>
+          <li><time datetime="2026-12-26">2026-12-26</time><span>The green button fills the screen with the group. Smoother drags across displays.</span></li>
+          <li><time datetime="2026-12-06">2026-12-06</time><span>Quitting an app or closing a window removes its tab right away, and the bar no longer blinks.</span></li>
+          <li><time datetime="2026-12-01">2026-12-01</time><span>Settings for bar size, tab width and accent color. Keyboard control of the bar with <kbd>⌃⌥B</kbd>.</span></li>
+        </ul>
+        <p class="small"><a href="https://github.com/tandemtabs/TandemTabs/commits/main">Everything on GitHub →</a></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-row">
-      <img class="footer-mark" src="assets/wordmark.png" alt="TandemTabs" width="176" height="32">
-      <nav aria-label="Project links">
-        <ul>
-          <li><a href="https://github.com/tandemtabs/TandemTabs">GitHub</a></li>
-          <li><a href="https://github.com/tandemtabs/TandemTabs/releases">Releases</a></li>
-          <li><a href="https://github.com/tandemtabs/TandemTabs/issues">Issues</a></li>
-          <li><a href="https://github.com/tandemtabs/TandemTabs/blob/main/CHANGELOG.md">Changelog</a></li>
-          <li><a href="https://github.com/tandemtabs/TandemTabs/blob/main/LICENSE">MIT License</a></li>
-        </ul>
-      </nav>
+    <div class="wrap">
+      <img class="giant-mark" src="assets/wordmark.png" alt="TandemTabs" width="880" height="162" loading="lazy">
+      <div class="footer-row">
+        <p class="small">Free and open source. Made for the Mac.</p>
+        <nav aria-label="Project links">
+          <a href="https://github.com/tandemtabs/TandemTabs">GitHub</a>
+          <a href="https://github.com/tandemtabs/TandemTabs/releases">Releases</a>
+          <a href="https://github.com/tandemtabs/TandemTabs/issues">Issues</a>
+          <a href="https://github.com/tandemtabs/TandemTabs/blob/main/LICENSE">MIT License</a>
+        </nav>
+      </div>
     </div>
   </footer>
 

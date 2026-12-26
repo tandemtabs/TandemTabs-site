@@ -1,52 +1,146 @@
 // TandemTabs site. No dependencies, no tracking.
 (function () {
   "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 1. Download buttons. They point at the Releases page by default. When a release with a DMG
-  //    exists, they download it directly (GitHub's public API allows cross-origin reads).
+  // Download buttons point at the Releases page. Once a release has TandemTabs.dmg, they download it.
   var DMG = "https://github.com/tandemtabs/TandemTabs/releases/latest/download/TandemTabs.dmg";
   if (window.fetch) {
-    fetch("https://api.github.com/repos/tandemtabs/TandemTabs/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+    fetch("https://api.github.com/repos/tandemtabs/TandemTabs/releases/latest")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (release) {
-        if (!release || !release.assets) return;
-        var hasDmg = release.assets.some(function (a) { return a.name === "TandemTabs.dmg"; });
-        if (!hasDmg) return;
-        document.querySelectorAll("[data-download]").forEach(function (link) {
-          link.href = DMG;
-          link.title = "TandemTabs " + (release.tag_name || "") + " for macOS";
+        if (!release || !(release.assets || []).some(function (a) { return a.name === "TandemTabs.dmg"; })) return;
+        document.querySelectorAll("[data-download]").forEach(function (a) {
+          a.href = DMG;
+          a.title = "TandemTabs " + (release.tag_name || "") + " for macOS";
         });
       })
-      .catch(function () { /* keep the Releases page link */ });
+      .catch(function () {});
   }
 
-  // 2. Demo video: show the "coming soon" poster when assets/demo.mp4 is missing.
+  // Demo video: poster fallback while assets/demo.mp4 doesn't exist.
   var player = document.querySelector("[data-player]");
   var video = player && player.querySelector("video");
   if (video) {
-    var showFallback = function () {
+    var fallback = function () {
       player.classList.add("is-missing");
-      var fallback = player.querySelector(".player-fallback");
-      if (fallback) fallback.hidden = false;
+      player.querySelector(".player-fallback").hidden = false;
     };
-    var sources = video.querySelectorAll("source");
-    if (sources.length) sources[sources.length - 1].addEventListener("error", showFallback);
-    video.addEventListener("error", showFallback);
-    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) showFallback();
+    var src = video.querySelector("source");
+    if (src) src.addEventListener("error", fallback);
+    video.addEventListener("error", fallback);
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) fallback();
   }
 
-  // 3. Hero mock: cycle the tabs like a real group (skipped with reduced motion).
-  var mock = document.querySelector("[data-mock]");
-  if (!mock || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var tabs = mock.querySelectorAll(".tab");
-  var panes = mock.querySelectorAll(".pane");
-  var current = 0;
-  setInterval(function () {
+  // Playground: behaves like a real group.
+  var play = document.querySelector("[data-play]");
+  if (!play) return;
+  var tabs = Array.prototype.slice.call(play.querySelectorAll(".tab"));
+  var wins = Array.prototype.slice.call(play.querySelectorAll(".win"));
+  var stage = play.querySelector("[data-stage]");
+  var pip = play.querySelector("[data-pip]");
+  var pipLog = play.querySelector("[data-pip-log]");
+  var pipBadge = play.querySelector("[data-pip-badge]");
+  var hint = play.querySelector("[data-hint]");
+  var splitChip = play.querySelector('[data-act="split"]');
+  var pipChip = play.querySelector('[data-act="pip"]');
+  var TERM = 1;
+  var state = { active: 0, previous: 1, split: false, pip: false };
+
+  function render() {
+    var panes = state.split ? [state.previous, state.active] : [state.active];
+    wins.forEach(function (w, i) {
+      var shown = panes.indexOf(i) !== -1;
+      w.classList.toggle("is-shown", shown);
+      w.style.order = shown ? panes.indexOf(i) : 0;
+    });
+    tabs.forEach(function (t, i) {
+      var on = i === state.active;
+      t.classList.toggle("is-active", on);
+      t.classList.toggle("is-pane", state.split && panes.indexOf(i) !== -1);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    // Like the app: the panel shows only while its own window isn't on screen.
+    var termVisible = panes.indexOf(TERM) !== -1;
+    pip.hidden = !state.pip || termVisible;
+    pipBadge.hidden = !state.pip;
+    splitChip.setAttribute("aria-pressed", state.split ? "true" : "false");
+    pipChip.setAttribute("aria-pressed", state.pip ? "true" : "false");
+  }
+
+  function select(i) {
+    if (i === state.active) return;
+    if (state.split && i !== state.previous) state.split = false; // a third tab ends side by side
+    state.previous = state.active;
+    state.active = i;
+    render();
+  }
+  function step(d) { select((state.active + d + tabs.length) % tabs.length); }
+  function say(html) { hint.innerHTML = html; }
+
+  function toggleSplit() {
+    state.split = !state.split;
+    say(state.split ? "Side by side. Click either pane's tab: nothing moves. Pick a third tab to go back."
+                    : "Back to one window.");
+    render();
+  }
+  function togglePip() {
+    state.pip = !state.pip;
+    if (state.pip && state.active === TERM) say("The terminal is in picture in picture. Now switch to another tab.");
+    else if (state.pip) say("The terminal is in picture in picture. The tests keep running in the panel.");
+    else say("Picture in picture closed.");
+    render();
+  }
+
+  tabs.forEach(function (t, i) { t.addEventListener("click", function () { select(i); }); });
+  play.querySelector(".bar").addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      step(e.key === "ArrowRight" ? 1 : -1);
+      tabs[state.active].focus();
+    }
+  });
+  splitChip.addEventListener("click", toggleSplit);
+  pipChip.addEventListener("click", togglePip);
+  play.querySelector("[data-pip-close]").addEventListener("click", function () { if (state.pip) togglePip(); });
+  pip.addEventListener("click", function (e) { if (!e.target.closest("[data-pip-close]")) select(TERM); });
+
+  // The real shortcuts work on the page: ⌃⌥←/→, ⌃⌥1–4, ⌃⌥S, ⌃⌥P.
+  document.addEventListener("keydown", function (e) {
+    if (!e.ctrlKey || !e.altKey || e.metaKey) return;
+    var c = e.code;
+    if (c === "ArrowRight") step(1);
+    else if (c === "ArrowLeft") step(-1);
+    else if (c === "KeyS") toggleSplit();
+    else if (c === "KeyP") togglePip();
+    else if (/^Digit[1-9]$/.test(c)) select(Math.min(+c.slice(5), tabs.length) - 1);
+    else return;
+    e.preventDefault();
+  });
+
+  // A test run that keeps going, so the picture in picture is visibly live.
+  var log = play.querySelector("[data-log]");
+  var suites = ["SplitViewTests", "PictureInPictureTests", "MissionControlTests", "ControlTests", "KeyboardNavigationTests",
+    "LiveDragAndFullscreenTests", "TabBarAppearanceTests", "DiagnosticsTests", "FillScreenTests", "PersistenceTests"];
+  var lines = ['<span class="dim">$ swift test --package-path Packages/TandemKit</span>', "Building for debugging...", "Build complete! (4.12s)"];
+  var n = 0, passed = 0;
+  function tick() {
     if (document.hidden) return;
-    tabs[current].classList.remove("is-active");
-    panes[current].classList.remove("is-active");
-    current = (current + 1) % tabs.length;
-    tabs[current].classList.add("is-active");
-    panes[current].classList.add("is-active");
-  }, 2600);
+    var suite = suites[n % suites.length];
+    var count = 3 + (n * 7) % 11;
+    passed += count;
+    lines.push('<span class="ok">✔</span> ' + suite + " <span class=\"dim\">" + count + " tests, " + (0.04 + (n % 5) * 0.03).toFixed(2) + "s</span>");
+    n++;
+    if (n % suites.length === 0) {
+      lines.push('<span class="ok">✔ Test run with ' + passed + " tests passed</span>", '<span class="dim">$ swift test  # again</span>');
+      passed = 0;
+    }
+    lines = lines.slice(-18);
+    log.innerHTML = lines.join("\n");
+    pipLog.innerHTML = lines.slice(-9).join("\n");
+  }
+  tick();
+  setInterval(tick, reduceMotion ? 2500 : 700);
+  render();
 })();
