@@ -37,6 +37,29 @@
     });
   }
 
+  // Navigation tab bar: the tab of the section in view is the active one.
+  var navTabs = Array.prototype.slice.call(document.querySelectorAll("[data-spy]"));
+  var sections = navTabs.map(function (t) { return document.getElementById(t.getAttribute("data-spy")); });
+  function spy() {
+    var line = window.innerHeight * 0.35, current = 0;
+    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) current = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections.length - 1;
+    navTabs.forEach(function (t, i) {
+      t.classList.toggle("is-active", i === current);
+      if (i === current) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
+    });
+  }
+  if (navTabs.length) {
+    var queued = false;
+    window.addEventListener("scroll", function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; spy(); });
+    }, { passive: true });
+    window.addEventListener("resize", spy);
+    spy();
+  }
+
   // Playground: behaves like a real group.
   var play = document.querySelector("[data-play]");
   if (!play) return;
